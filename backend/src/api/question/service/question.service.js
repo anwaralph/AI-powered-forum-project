@@ -103,11 +103,10 @@ export const getQuestionsService = async ({
      LEFT JOIN answers a ON a.question_id = q.question_id
      ${whereSql}
      GROUP BY q.question_id, u.user_id
-     ORDER BY ${orderBy}
-     LIMIT ? OFFSET ?`,
-    [userId, ...params, pageSize, offset],
+          ORDER BY ${orderBy}
+     LIMIT ${pageSize} OFFSET ${offset}`,
+    [userId, ...params],
   );
-
   const questions = rows.map((r) => ({
     id: r.question_id,
     questionHash: r.question_hash,
